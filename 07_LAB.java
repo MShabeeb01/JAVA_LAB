@@ -4,26 +4,24 @@ import java.awt.event.*;
 
 public class CollegeUtility extends JFrame implements ActionListener {
 
-    JLabel l1, l2, l3, result;
-    JTextField t1, t2, t3;
+    JLabel l1, l2, result;
+    JTextField t1, t2;
     JButton grade, attendance, fee, convert, clear;
 
     CollegeUtility() {
 
         setTitle("College Utility Application");
-        setSize(500, 450);
-        setLayout(new GridLayout(7, 2, 10, 10));
+        setSize(680, 420);
+        setLayout(new GridLayout(6, 2, 10, 10));
 
         JLabel heading = new JLabel("COLLEGE UTILITY APPLICATION");
         heading.setHorizontalAlignment(JLabel.CENTER);
 
-        l1 = new JLabel("Enter First Value:");
-        l2 = new JLabel("Enter Second Value:");
-        l3 = new JLabel("Enter Third Value:");
+        l1 = new JLabel("Enter First Value (Marks out of 100 / Attended Classes / Total Fee / Celsius):");
+        l2 = new JLabel("Enter Second Value (Total Classes / Paid Fee):");
 
         t1 = new JTextField();
         t2 = new JTextField();
-        t3 = new JTextField();
 
         grade = new JButton("Grade Calculation");
         attendance = new JButton("Attendance Calculation");
@@ -48,9 +46,6 @@ public class CollegeUtility extends JFrame implements ActionListener {
         add(l2);
         add(t2);
 
-        add(l3);
-        add(t3);
-
         add(grade);
         add(attendance);
 
@@ -72,22 +67,26 @@ public class CollegeUtility extends JFrame implements ActionListener {
 
                 double marks = Double.parseDouble(t1.getText());
 
-                if (marks >= 90)
-                    result.setText("Grade: A+");
-                else if (marks >= 80)
-                    result.setText("Grade: A");
-                else if (marks >= 70)
-                    result.setText("Grade: B");
-                else if (marks >= 60)
-                    result.setText("Grade: C");
-                else if (marks >= 50)
-                    result.setText("Grade: D");
-                else
-                    result.setText("Grade: F");
+                if (marks < 0 || marks > 100) {
+                    result.setText("Invalid Marks! (Enter 0-100)");
+                } else {
+                    String g;
 
-                if (marks < 0 || marks > 100)
-                    result.setText("Invalid Marks!");
+                    if (marks >= 90)
+                        g = "A+";
+                    else if (marks >= 80)
+                        g = "A";
+                    else if (marks >= 70)
+                        g = "B";
+                    else if (marks >= 60)
+                        g = "C";
+                    else if (marks >= 50)
+                        g = "D";
+                    else
+                        g = "F";
 
+                    result.setText(String.format("Marks: %.2f/100 | Grade: %s", marks, g));
+                }
             }
 
             else if (e.getSource() == attendance) {
@@ -131,7 +130,6 @@ public class CollegeUtility extends JFrame implements ActionListener {
 
                 t1.setText("");
                 t2.setText("");
-                t3.setText("");
                 result.setText("Result will be displayed here");
             }
 
